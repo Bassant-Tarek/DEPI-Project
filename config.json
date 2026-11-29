@@ -1,0 +1,58 @@
+[
+    {
+        "p_rel_url": "drivers.csv",
+        "p_file_name": "drivers.csv"
+    },
+    {
+        "p_rel_url": "trips_000.csv",
+        "p_file_name": "trips_000.csv"
+    },
+    {
+        "p_rel_url": "trips_001.csv",
+        "p_file_name": "trips_001.csv"
+    },
+    {
+        "p_rel_url": "trips_002.csv",
+        "p_file_name": "trips_002.csv"
+    },
+    {
+        "p_rel_url": "trips_003.csv",
+        "p_file_name": "trips_003.csv"
+    },
+    {
+        "p_rel_url": "trips_004.csv",
+        "p_file_name": "trips_004.csv"
+    },
+    {
+        "p_rel_url": "trips_005.csv",
+        "p_file_name": "trips_005.csv"
+    },
+    {
+        "p_rel_url": "trips_006.csv",
+        "p_file_name": "trips_006.csv"
+    },
+    {
+        "p_rel_url": "trips_007.csv",
+        "p_file_name": "trips_007.csv"
+    },
+    {
+        "p_rel_url": "trips_008.csv",
+        "p_file_name": "trips_008.csv"
+    },
+    {
+        "p_rel_url": "trips_009.csv",
+        "p_file_name": "trips_009.csv"
+    },
+    {
+        "p_rel_url": "vehicles.csv",
+        "p_file_name": "vehicles.csv"
+    },
+    {
+        "p_rel_url": "vendors.csv",
+        "p_file_name": "vendors.csv"
+    },
+    {
+        "p_rel_url": "zones.csv",
+        "p_file_name": "zones.csv"
+    }
+]
