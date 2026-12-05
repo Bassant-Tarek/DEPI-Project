@@ -15,7 +15,7 @@ The data pipeline follows the **Medallion Architecture** across dedicated contai
    * Data cleansing, deduplication, timestamp standardization (`Africa/Cairo`), and spatial filtering for Egyptian governorates/zones.
    * Transformed and stored as compressed **Parquet** files using **CETAS (Create External Table As Select)**.
 3. **🥇 Gold Layer (Business-Ready Star Schema / Views):** 
-   * Materialized Star-schema external tables (`fact_trips`, `dim_driver`, `dim_vehicle`, `dim_vendor`, `dim_zone`, `dim_payment`, `dim_date`, `dim_hour`, `dim_trip_status`, ``) stored as optimized **Parquet** files via **CETAS** to minimize query latency and Synapse data-processed costs.
+   * Materialized Star-schema external tables (`fact_trips`, `dim_driver`, `dim_vehicle`, `dim_vendor`, `dim_zone`, `dim_date`, `dim_hour`, `dim_trip_status`, `dim_payment`) stored as optimized **Parquet** files via **CETAS** to minimize query latency and Synapse data-processed costs.
    * Exposed through a clean semantic layer of **SQL Views** for seamless, secure Power BI consumption.
 
 
@@ -35,17 +35,18 @@ The data pipeline follows the **Medallion Architecture** across dedicated contai
 ## 📂 Folder Structure
 ```text
 ├── data/            
-│   ├── README.MD       # Sample raw data files (trips_000, drivers, zones, vehicles, vendors)
+│   ├── README.md       # Sample raw data files (trips_000, drivers, zones, vehicles, vendors)
+└── README.md                   # Project Overview
+├── architecture.png            # Azure End-to-End Architecture Diagram
 ├── config.json/                # JSON definitions for ADF/Synapse Pipelines
 ├── gold_CETAS_sql_script       # Create external tables for gold schema
 ├── powerbi/                    # Power BI Report (.pbix) & dashboard screenshots
-├── architecture.png            # Azure End-to-End Architecture Diagram
-└── README.md                   # Project Overview
+├── silver_sql_script           # Create external tables for silver schema
 ```
 
 ## 🚀 How to Deploy & Run
 1. **Provision Azure Resources:** Create an **Azure Storage Account (with Hierarchical Namespace enabled)** and an **Azure Synapse Workspace**.
-2. **Upload Data:** Upload the sample files from `/dataset` into a `bronze` container in ADLS Gen2.
-3. **Configure Security:** Open Synapse Studio, create a new Serverless SQL database, and run `01_setup_security.sql` (update the storage account URL and SAS token/Managed Identity).
-4. **Build Lakehouse Layers:** Run scripts `02` through `04` sequentially to generate the Silver Parquet files and Gold Views.
+2. **Upload Data:** Upload the sample files from `/data` into a `bronze` container in ADLS Gen2.
+3. **Configuration:** Open Synapse Studio, create a new Serverless SQL database.
+4. **Build Lakehouse Layers:** Run scripts `silver_sql_script` and `gold_CETAS_sql_script ` sequentially to generate the Silver & Gold Parquet files.
 5. **Connect Power BI:** Open the `.pbix` file in `/powerbi`, navigate to *Transform Data -> Data Source Settings*, and replace the server endpoint with your **Synapse Serverless SQL Endpoint**.
