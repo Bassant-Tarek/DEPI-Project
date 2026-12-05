@@ -12,7 +12,7 @@ The data pipeline follows the **Medallion Architecture** across dedicated contai
    * Raw trip logs, driver profiles, and payment records (CSV/JSON) are ingested into ADLS Gen2 via **Azure Data Factory / Synapse Pipelines**.
    * Queried directly in-place using `OPENROWSET` without data movement.
 2. **🥈 Silver Layer (Cleansed & Standardized):** 
-   * Data cleansing, deduplication, timestamp standardization (`Africa/Cairo`), and spatial filtering for Egyptian governorates/zones.
+   * Data cleansing, deduplication.
    * Transformed and stored as compressed **Parquet** files using **CETAS (Create External Table As Select)**.
 3. **🥇 Gold Layer (Business-Ready Star Schema / Views):** 
    * Materialized Star-schema external tables (`fact_trips`, `dim_driver`, `dim_vehicle`, `dim_vendor`, `dim_zone`, `dim_date`, `dim_hour`, `dim_trip_status`, `dim_payment`) stored as optimized **Parquet** files via **CETAS** to minimize query latency and Synapse data-processed costs.
