@@ -24,7 +24,6 @@ The data pipeline follows the **Medallion Architecture** across dedicated contai
 * **Compute & Query Engine:** Azure Synapse Analytics (Serverless SQL Pool)
 * **Data Integration / ETL:** Azure Data Factory (ADF) / Synapse Analytics
 * **File Formats:** CSV / JSON (Bronze) ➡️ Parquet (Silver) ➡️ Optimized Parquet Tables via CETAS + SQL Views (Gold).
-* **Security:** Managed Identity & Shared Access Signatures (SAS) / Database Scoped Credentials
 * **BI & Visualization:** Microsoft Power BI (connected via Synapse SQL Endpoint)
 
 ## 📊 Key Analytical Use Cases
