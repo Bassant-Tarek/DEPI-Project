@@ -26,10 +26,31 @@ The data pipeline follows the **Medallion Architecture** across dedicated contai
 * **File Formats:** CSV / JSON (Bronze) ➡️ Parquet (Silver) ➡️ Optimized Parquet Tables via CETAS + SQL Views (Gold).
 * **BI & Visualization:** Microsoft Power BI (connected via Synapse SQL Endpoint)
 
-## 📊 Key Analytical Use Cases
-* **Demand & Surge Hotspots:** Identifying peak hours and high-traffic zones (e.g., Nasr City, Maadi, Heliopolis, 6th of October).
-* **Financial & Payment Metrics:** Tracking gross revenue (EGP), surge pricing impact, and Cash vs. Digital Wallet/Card adoption.
-* **Operational Efficiency:** Measuring trip duration, average distance (km), wait times, and cancellation rates.
+## 📊 Power BI Dashboard & Analytical Insights
+
+The Taxi Insights dashboard consists of three interactive pages designed to transform taxi trip data into actionable business insights.
+
+### 1. Executive Overview
+- Monitoring key business KPIs: total bookings, gross trip value, completion rate, and cancellation rate.
+- Tracking trip performance and monthly financial trends.
+- Analyzing trip status distribution and service quality.
+- Comparing vendor performance based on gross trip value and commission revenue.
+
+### 2. Demand & Pricing Analytics
+- Identifying peak demand hours and hourly trip patterns.
+- Analyzing geographic demand distribution across Egyptian cities.
+- Evaluating the relationship between surge pricing, average fare, and average commission per booking.
+- Examining completed trip distribution by driver gender.
+
+### 3. Payments & Top Performers
+- Analyzing payment method distribution across cash, card, and digital wallet transactions.
+- Monitoring total commission revenue and gross trip value.
+- Identifying the top 10 drivers by commission revenue.
+- Ranking the top 5 vehicle brands by completed trip value.
+- Highlighting top-performing drivers and vehicle brands through detailed performance profiles.
+
+### 🔍 Interactive Analysis
+The dashboard provides dynamic filtering by year, month, day, and payment method where applicable, enabling users to explore business performance across different time periods and analytical dimensions.
 
 ## 📂 Folder Structure
 ```text
