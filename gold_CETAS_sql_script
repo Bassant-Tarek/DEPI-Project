@@ -1,4 +1,22 @@
+CREATE SCHEMA gold;
+GO
 
+CREATE DATABASE SCOPED CREDENTIAL cred_taxi
+WITH IDENTITY = 'Managed Identity';
+GO
+
+
+CREATE EXTERNAL DATA SOURCE gold_ds
+WITH (
+    LOCATION = 'https://depi21.dfs.core.windows.net/gold',
+    CREDENTIAL = cred_taxi
+);
+GO
+
+CREATE EXTERNAL FILE FORMAT parquet_ff
+WITH (FORMAT_TYPE = PARQUET);
+GO
+==============================================
 CREATE EXTERNAL TABLE gold.dim_driver
 WITH (
     LOCATION = 'dim_driver/',
