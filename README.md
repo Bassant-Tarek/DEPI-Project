@@ -38,14 +38,5 @@ The data pipeline follows the **Medallion Architecture** across dedicated contai
 └── README.md                   # Project Overview
 ├── architecture.png            # Azure End-to-End Architecture Diagram
 ├── config.json/                # JSON definitions for ADF/Synapse Pipelines
-├── gold_CETAS_sql_script       # Create external tables for gold schema
 ├── powerbi/                    # Power BI Report (.pbix) & dashboard screenshots
-├── silver_sql_script           # Create external tables for silver schema
 ```
-
-## 🚀 How to Deploy & Run
-1. **Provision Azure Resources:** Create an **Azure Storage Account (with Hierarchical Namespace enabled)** and an **Azure Synapse Workspace**.
-2. **Upload Data:** Upload the sample files from `/data` into a `bronze` container in ADLS Gen2.
-3. **Configuration:** Open Synapse Studio, create a new Serverless SQL database.
-4. **Build Lakehouse Layers:** Run scripts `silver_sql_script` and `gold_CETAS_sql_script ` sequentially to generate the Silver & Gold Parquet files.
-5. **Connect Power BI:** Open the `.pbix` file in `/powerbi`, navigate to *Transform Data -> Data Source Settings*, and replace the server endpoint with your **Synapse Serverless SQL Endpoint**.
