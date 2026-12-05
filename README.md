@@ -37,7 +37,7 @@ The data pipeline follows the **Medallion Architecture** across dedicated contai
 ├── data/            
 │   ├── README.md               # Sample raw data files (trips_000, drivers, zones, vehicles, vendors)
 └── README.md                   # Project Overview
-├── architecture diagram.png            # Azure End-to-End Architecture Diagram
+├── architecture diagram.png    # Azure End-to-End Architecture Diagram
 ├── config.json/                # JSON definitions for ADF/Synapse Pipelines
 ├── gold_CETAS_sql_script       # Create external tables for gold schema
 ├── powerbi/                    # Power BI Report (.pbix) & dashboard screenshots
