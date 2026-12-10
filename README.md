@@ -55,9 +55,8 @@ The dashboard provides dynamic filtering by year, month, day, and payment method
 ## 📂 Folder Structure
 ```text
 ├── data/            
-│   ├── README.md               # Sample raw data files (trips_000, drivers, zones, vehicles, vendors)
+├── powerbi/                    # Power BI Report (.pbix) & dashboard screenshots
 └── README.md                   # Project Overview
 ├── architecture.png            # Azure End-to-End Architecture Diagram
 ├── config.json/                # JSON definitions for ADF/Synapse Pipelines
-├── powerbi/                    # Power BI Report (.pbix) & dashboard screenshots
 ```
